@@ -112,6 +112,22 @@ function isValidPawnMove(
     return false;
 }
 
+// Knight Validation
+function isValidKnightMove (
+    fromRow,
+    fromCol,
+    toRow,
+    toCol
+) {
+    const rowDiffernce = Math.abs(toRow - fromRow);
+    const colDifference = Math.abs(toCol - fromCol);
+
+    return (
+        (rowDiffernce === 2 && colDifference === 1) ||
+        (rowDifference === 1 && colDifference === 2)
+    );
+}
+
 drawBoard();
 
 function drawBoard() {
@@ -236,6 +252,29 @@ function drawBoard() {
 
                             drawBoard();
                             
+                            document.getElementById("selected-coordinate").textContent = "Selected: None";
+
+                            return;
+                        }
+                    }
+
+                    if (
+                        movingPiece === "♘" ||
+                        movingPiece === "♞"
+                    ) {
+                        if (!isValidKnightMove(
+                            fromRow,
+                            fromCol,
+                            row,
+                            col
+                        )) {
+
+                            alert("Invalid knight move");
+
+                            selectedPiece = null;
+
+                            drawBoard();
+
                             document.getElementById("selected-coordinate").textContent = "Selected: None";
 
                             return;
